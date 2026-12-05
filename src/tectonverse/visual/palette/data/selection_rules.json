@@ -1,0 +1,391 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-10-29T15:28:10+00:00",
+  "generated_from": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+  "excel_read_only": true,
+  "source_validation": {
+    "error_count": 3,
+    "warning_count": 1,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "possible_column_shift",
+        "message": "priority must look like P0/P1, found 'if min_value>=0 and not categorical'.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "error",
+        "code": "possible_column_shift",
+        "message": "Palette rule is missing pseudo_condition.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "error",
+        "code": "unsafe_accessibility_fallback",
+        "message": "jet/rainbow appears in accessibility_fallback.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "warning",
+        "code": "possible_column_shift",
+        "message": "forbid contains a function-like value.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {
+          "value": "select_sequential_palette"
+        }
+      }
+    ]
+  },
+  "selection_rules": [
+    {
+      "rule_id": "C01",
+      "data_kind": "categorical",
+      "data_property": "名义分类",
+      "variable_tags": [
+        "geology",
+        "sample_category"
+      ],
+      "crosses_zero": null,
+      "center_policy": "none",
+      "center_value": null,
+      "required_palette_type": "categorical",
+      "candidate_palette_ids": [
+        "cns_c01_anchors",
+        "okabe_ito",
+        "tab10"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "priority": 50,
+      "reason": "类别数>7时优先分面或合并层级",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 4
+      }
+    },
+    {
+      "rule_id": "C02",
+      "data_kind": "continuous",
+      "data_property": "单向连续",
+      "variable_tags": [
+        "topography",
+        "bathymetry"
+      ],
+      "crosses_zero": null,
+      "center_policy": "none",
+      "center_value": null,
+      "required_palette_type": "sequential",
+      "candidate_palette_ids": [
+        "cns_c02_anchors",
+        "cividis",
+        "batlow"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "priority": 50,
+      "reason": "自然地形色仅用于地形语义，不用于任意变量",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 5
+      }
+    },
+    {
+      "rule_id": "C03",
+      "data_kind": "continuous",
+      "data_property": "单向连续",
+      "variable_tags": [
+        "temperature"
+      ],
+      "crosses_zero": null,
+      "center_policy": "none",
+      "center_value": null,
+      "required_palette_type": "sequential",
+      "candidate_palette_ids": [
+        "cns_c03_anchors",
+        "inferno",
+        "magma"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "priority": 100,
+      "reason": "避免jet和蓝绿黄红彩虹",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 6
+      }
+    },
+    {
+      "rule_id": "C04",
+      "data_kind": "continuous",
+      "data_property": "正负连续",
+      "variable_tags": [
+        "anomaly",
+        "velocity",
+        "density"
+      ],
+      "crosses_zero": true,
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "required_palette_type": "diverging",
+      "candidate_palette_ids": [
+        "cns_c04_anchors",
+        "vik",
+        "cork",
+        "rdbu_r"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "priority": 100,
+      "reason": "地震学正负颜色方向需允许领域约定切换",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 7
+      }
+    },
+    {
+      "rule_id": "C05",
+      "data_kind": "continuous",
+      "data_property": "正负连续",
+      "variable_tags": [
+        "residual",
+        "deformation"
+      ],
+      "crosses_zero": true,
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "required_palette_type": "diverging",
+      "candidate_palette_ids": [
+        "cns_c05_anchors",
+        "vik",
+        "broc"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "priority": 100,
+      "reason": "范围不对称时仍应固定零点，不得用顺序色",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 8
+      }
+    },
+    {
+      "rule_id": "C06",
+      "data_kind": "continuous",
+      "data_property": "有序连续",
+      "variable_tags": [
+        "depth",
+        "age",
+        "time"
+      ],
+      "crosses_zero": null,
+      "center_policy": "none",
+      "center_value": null,
+      "required_palette_type": "sequential",
+      "candidate_palette_ids": [
+        "cns_c06_anchors",
+        "cividis",
+        "batlow"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "priority": 50,
+      "reason": "跨面板同一时间变量必须同方向同范围",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 9
+      }
+    },
+    {
+      "rule_id": "C07",
+      "data_kind": "continuous",
+      "data_property": "非负连续",
+      "variable_tags": [
+        "concentration",
+        "melt_fraction",
+        "thickness"
+      ],
+      "crosses_zero": null,
+      "center_policy": "conditional",
+      "center_value": 0.0,
+      "required_palette_type": "sequential",
+      "candidate_palette_ids": [
+        "cns_c07_anchors",
+        "magma",
+        "viridis",
+        "cividis"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "priority": 50,
+      "reason": "若存在阈值，阈值需用等值线而非突变彩虹",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 10
+      }
+    },
+    {
+      "rule_id": "C08",
+      "data_kind": "continuous",
+      "data_property": "范围或概率",
+      "variable_tags": [
+        "uncertainty"
+      ],
+      "crosses_zero": null,
+      "center_policy": "none",
+      "center_value": null,
+      "required_palette_type": "neutral",
+      "candidate_palette_ids": [
+        "cns_c08_anchors",
+        "greys"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "priority": 50,
+      "reason": "透明度不能同时表示物质状态和不确定性",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 11
+      }
+    },
+    {
+      "rule_id": "C09",
+      "data_kind": "continuous",
+      "data_property": "方向+大小",
+      "variable_tags": [
+        "vector_field"
+      ],
+      "crosses_zero": null,
+      "center_policy": "none",
+      "center_value": null,
+      "required_palette_type": "neutral",
+      "candidate_palette_ids": [
+        "cns_c09_anchors"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "priority": 50,
+      "reason": "箭头密度应自适应，禁止铺满遮挡底图",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 12
+      }
+    },
+    {
+      "rule_id": "C10",
+      "data_kind": "categorical",
+      "data_property": "名义分类",
+      "variable_tags": [
+        "general"
+      ],
+      "crosses_zero": null,
+      "center_policy": "none",
+      "center_value": null,
+      "required_palette_type": "categorical",
+      "candidate_palette_ids": [
+        "cns_c10_anchors",
+        "tol_muted"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "priority": 50,
+      "reason": "面积图中大面积色块应降低饱和度",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 13
+      }
+    },
+    {
+      "rule_id": "C11",
+      "data_kind": "continuous",
+      "data_property": "计数或密度",
+      "variable_tags": [
+        "density",
+        "event_density",
+        "point_cloud"
+      ],
+      "crosses_zero": null,
+      "center_policy": "conditional",
+      "center_value": 0.0,
+      "required_palette_type": "sequential",
+      "candidate_palette_ids": [
+        "cns_c11_anchors",
+        "inferno",
+        "viridis"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "priority": 50,
+      "reason": "单事件类别和密度不能共用同一色带",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 14
+      }
+    },
+    {
+      "rule_id": "C12",
+      "data_kind": "continuous",
+      "data_property": "连续体+遮挡",
+      "variable_tags": [
+        "three_dimensional"
+      ],
+      "crosses_zero": null,
+      "center_policy": "metadata",
+      "center_value": null,
+      "required_palette_type": "composite",
+      "candidate_palette_ids": [
+        "cns_c12_anchors"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "priority": 50,
+      "reason": "透明度上限和绘制顺序必须由遮挡策略控制",
+      "source": {
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 15
+      }
+    }
+  ]
+}

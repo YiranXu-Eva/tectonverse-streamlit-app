@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cns_geo_seq_01",
+    "name": "CNS Geological Sequential 01",
+    "type": "sequential",
+    "colors": [
+      "#1E4E79",
+      "#4A90B0",
+      "#B9D9D4",
+      "#E9E4B7",
+      "#C9A24B",
+      "#8C4F1D"
+    ],
+    "recommended_for": [
+      "temperature",
+      "continuous_field",
+      "depth_slice",
+      "thickness",
+      "concentration",
+      "geophysical_map"
+    ],
+    "background": "light",
+    "colorblind_safe": true,
+    "source": "literature_curated_from_cns_examples"
+  },
+  {
+    "id": "cns_div_blue_red_01",
+    "name": "CNS Blue White Red",
+    "type": "diverging",
+    "colors": [
+      "#2166AC",
+      "#67A9CF",
+      "#DDEAF2",
+      "#F7F7F7",
+      "#F4C6AF",
+      "#D6604D",
+      "#B2182B"
+    ],
+    "recommended_for": [
+      "anomaly",
+      "uplift_subsidence",
+      "residual",
+      "deformation"
+    ],
+    "center": 0,
+    "background": "light",
+    "colorblind_safe": true,
+    "source": "literature_curated"
+  }
+]

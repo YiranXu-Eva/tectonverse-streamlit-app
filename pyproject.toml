@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tectonverse"
+version = "0.0.1"
+description = "A modular AI-native framework for geological research workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "TectonVerse contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+app = [
+    "cmcrameri",
+    "h5py",
+    "netCDF4",
+    "numpy",
+    "openai",
+    "pandas",
+    "pygmt",
+    "pyvista",
+    "streamlit",
+    "xarray",
+]
+
+palette-import = [
+    "openpyxl",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

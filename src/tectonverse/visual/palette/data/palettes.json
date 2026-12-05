@@ -1,0 +1,2145 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-10-29T15:28:10+00:00",
+  "generated_from": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+  "excel_read_only": true,
+  "source_validation": {
+    "error_count": 3,
+    "warning_count": 1,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "possible_column_shift",
+        "message": "priority must look like P0/P1, found 'if min_value>=0 and not categorical'.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "error",
+        "code": "possible_column_shift",
+        "message": "Palette rule is missing pseudo_condition.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "error",
+        "code": "unsafe_accessibility_fallback",
+        "message": "jet/rainbow appears in accessibility_fallback.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "warning",
+        "code": "possible_column_shift",
+        "message": "forbid contains a function-like value.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {
+          "value": "select_sequential_palette"
+        }
+      }
+    ]
+  },
+  "palettes": [
+    {
+      "palette_id": "batlow",
+      "palette_name": "batlow",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 5
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#011959",
+        "#124E78",
+        "#25848E",
+        "#7E9B6C",
+        "#D7A23A",
+        "#FACCFA"
+      ],
+      "suitable_data": [
+        "continuous",
+        "单向连续",
+        "有序连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C02",
+        "variable_scene": "地形/水深",
+        "low_semantics": "低地/深水",
+        "center_semantics": "中值",
+        "high_semantics": "高地/浅水"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "自然地形色仅用于地形语义，不用于任意变量"
+      ],
+      "variable_tags": [
+        "topography",
+        "bathymetry",
+        "depth",
+        "age",
+        "time"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "专题层需高于底图对比",
+      "non_color_redundancy": [
+        "等高线",
+        "阴影"
+      ],
+      "constraints": {
+        "colorblind": "避免红绿主梯度",
+        "grayscale": "明度单调"
+      },
+      "backend_names": {
+        "matplotlib": "batlow",
+        "pygmt": "batlow"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "broc",
+      "palette_name": "broc",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 8
+      },
+      "palette_type": "diverging",
+      "colors": [
+        "#2D3E8F",
+        "#7B91B5",
+        "#F7F7F7",
+        "#9A866C",
+        "#4A291E"
+      ],
+      "suitable_data": [
+        "continuous",
+        "正负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "scientific_reference": {
+        "rule_id": "C05",
+        "variable_scene": "地表形变/残差",
+        "low_semantics": "负/沉降",
+        "center_semantics": "无变化",
+        "high_semantics": "正/隆升"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "范围不对称时仍应固定零点，不得用顺序色"
+      ],
+      "variable_tags": [
+        "residual",
+        "deformation"
+      ],
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "background_strategy": "灰度地形",
+      "non_color_redundancy": [
+        "矢量+零线+正负标记"
+      ],
+      "constraints": {
+        "colorblind": "禁红绿分歧",
+        "grayscale": "零点清楚"
+      },
+      "backend_names": {
+        "matplotlib": "broc",
+        "pygmt": "broc"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "cividis",
+      "palette_name": "cividis",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 5
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#00224E",
+        "#2E4A7D",
+        "#576D8C",
+        "#8A8C78",
+        "#C3AA4A",
+        "#FDE737"
+      ],
+      "suitable_data": [
+        "continuous",
+        "单向连续",
+        "有序连续",
+        "非负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C02",
+        "variable_scene": "地形/水深",
+        "low_semantics": "低地/深水",
+        "center_semantics": "中值",
+        "high_semantics": "高地/浅水"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "自然地形色仅用于地形语义，不用于任意变量"
+      ],
+      "variable_tags": [
+        "topography",
+        "bathymetry",
+        "depth",
+        "age",
+        "time",
+        "concentration",
+        "melt_fraction",
+        "thickness"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "专题层需高于底图对比",
+      "non_color_redundancy": [
+        "等高线",
+        "阴影"
+      ],
+      "constraints": {
+        "colorblind": "避免红绿主梯度",
+        "grayscale": "明度单调"
+      },
+      "backend_names": {
+        "matplotlib": "cividis",
+        "pygmt": "cividis"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "cns_c01_anchors",
+      "palette_name": "CNS C01 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 4
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#0072B2",
+        "#E69F00",
+        "#CC79A7"
+      ],
+      "suitable_data": [
+        "categorical",
+        "名义分类"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C01",
+        "variable_scene": "地质单元/样品类别",
+        "low_semantics": "类别A",
+        "center_semantics": "—",
+        "high_semantics": "类别N"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "类别数>7时优先分面或合并层级"
+      ],
+      "variable_tags": [
+        "geology",
+        "sample_category"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白或灰度底图",
+      "non_color_redundancy": [
+        "形状+纹理+轮廓"
+      ],
+      "constraints": {
+        "colorblind": "任意相邻类别可区分",
+        "grayscale": "轮廓/纹理可恢复",
+        "python_parameter_suggestion": "palette='okabe_ito'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c02_anchors",
+      "palette_name": "CNS C02 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 5
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#173F5F",
+        "#5FA8A8",
+        "#E8C76A"
+      ],
+      "suitable_data": [
+        "continuous",
+        "单向连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C02",
+        "variable_scene": "地形/水深",
+        "low_semantics": "低地/深水",
+        "center_semantics": "中值",
+        "high_semantics": "高地/浅水"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "自然地形色仅用于地形语义，不用于任意变量"
+      ],
+      "variable_tags": [
+        "topography",
+        "bathymetry"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "专题层需高于底图对比",
+      "non_color_redundancy": [
+        "等高线",
+        "阴影"
+      ],
+      "constraints": {
+        "colorblind": "避免红绿主梯度",
+        "grayscale": "明度单调",
+        "python_parameter_suggestion": "cmap='batlow'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c03_anchors",
+      "palette_name": "CNS C03 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 6
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#160B39",
+        "#BC3754",
+        "#F6D746"
+      ],
+      "suitable_data": [
+        "continuous",
+        "单向连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C03",
+        "variable_scene": "温度",
+        "low_semantics": "冷",
+        "center_semantics": "中温",
+        "high_semantics": "热"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "避免jet和蓝绿黄红彩虹"
+      ],
+      "variable_tags": [
+        "temperature"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白或深灰；依图面选择",
+      "non_color_redundancy": [
+        "等温线+数值标签"
+      ],
+      "constraints": {
+        "colorblind": "色相与明度均可排序",
+        "grayscale": "必须明度单调",
+        "python_parameter_suggestion": "cmap='inferno'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c04_anchors",
+      "palette_name": "CNS C04 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 7
+      },
+      "palette_type": "diverging",
+      "colors": [
+        "#2C6DB2",
+        "#F2F2F2",
+        "#D9822B"
+      ],
+      "suitable_data": [
+        "continuous",
+        "正负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "scientific_reference": {
+        "rule_id": "C04",
+        "variable_scene": "速度/密度异常",
+        "low_semantics": "负异常",
+        "center_semantics": "0/参考模型",
+        "high_semantics": "正异常"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "地震学正负颜色方向需允许领域约定切换"
+      ],
+      "variable_tags": [
+        "anomaly",
+        "velocity",
+        "density"
+      ],
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "background_strategy": "中性白/浅灰",
+      "non_color_redundancy": [
+        "零等值线+正负符号"
+      ],
+      "constraints": {
+        "colorblind": "两端在色觉缺陷下可分",
+        "grayscale": "两端明度有差或加线",
+        "python_parameter_suggestion": "center=0,cmap='vik'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c05_anchors",
+      "palette_name": "CNS C05 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 8
+      },
+      "palette_type": "diverging",
+      "colors": [
+        "#2166AC",
+        "#F7F7F7",
+        "#D97706"
+      ],
+      "suitable_data": [
+        "continuous",
+        "正负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "scientific_reference": {
+        "rule_id": "C05",
+        "variable_scene": "地表形变/残差",
+        "low_semantics": "负/沉降",
+        "center_semantics": "无变化",
+        "high_semantics": "正/隆升"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "范围不对称时仍应固定零点，不得用顺序色"
+      ],
+      "variable_tags": [
+        "residual",
+        "deformation"
+      ],
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "background_strategy": "灰度地形",
+      "non_color_redundancy": [
+        "矢量+零线+正负标记"
+      ],
+      "constraints": {
+        "colorblind": "禁红绿分歧",
+        "grayscale": "零点清楚",
+        "python_parameter_suggestion": "center=0,symmetric=True"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c06_anchors",
+      "palette_name": "CNS C06 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 9
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#00204C",
+        "#7A7A37",
+        "#FDE737"
+      ],
+      "suitable_data": [
+        "continuous",
+        "有序连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C06",
+        "variable_scene": "深度/年龄/时间",
+        "low_semantics": "浅/早",
+        "center_semantics": "中",
+        "high_semantics": "深/晚"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "跨面板同一时间变量必须同方向同范围"
+      ],
+      "variable_tags": [
+        "depth",
+        "age",
+        "time"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "低饱和背景",
+      "non_color_redundancy": [
+        "点大小",
+        "时间轴",
+        "深度轴"
+      ],
+      "constraints": {
+        "colorblind": "必须单调可排序",
+        "grayscale": "明度单调",
+        "python_parameter_suggestion": "cmap='cividis'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c07_anchors",
+      "palette_name": "CNS C07 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 10
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#0D0887",
+        "#CC4778",
+        "#F0F921"
+      ],
+      "suitable_data": [
+        "continuous",
+        "非负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C07",
+        "variable_scene": "浓度/熔体比例/厚度",
+        "low_semantics": "低/零",
+        "center_semantics": "中",
+        "high_semantics": "高"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "若存在阈值，阈值需用等值线而非突变彩虹"
+      ],
+      "variable_tags": [
+        "concentration",
+        "melt_fraction",
+        "thickness"
+      ],
+      "center_policy": "conditional",
+      "center_value": 0.0,
+      "background_strategy": "白/浅灰",
+      "non_color_redundancy": [
+        "等值线+数值刻度"
+      ],
+      "constraints": {
+        "colorblind": "低中高可辨",
+        "grayscale": "明度单调",
+        "python_parameter_suggestion": "vmin=0,cmap='magma'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c08_anchors",
+      "palette_name": "CNS C08 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 11
+      },
+      "palette_type": "neutral",
+      "colors": [
+        "#F0F0F0",
+        "#BDBDBD",
+        "#525252"
+      ],
+      "suitable_data": [
+        "continuous",
+        "范围或概率"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C08",
+        "variable_scene": "不确定性/置信区间",
+        "low_semantics": "低不确定性",
+        "center_semantics": "—",
+        "high_semantics": "高不确定性"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "透明度不能同时表示物质状态和不确定性"
+      ],
+      "variable_tags": [
+        "uncertainty"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "主数据颜色不变",
+      "non_color_redundancy": [
+        "误差棒",
+        "阴影",
+        "线型"
+      ],
+      "constraints": {
+        "colorblind": "不能只靠透明度",
+        "grayscale": "边界可见",
+        "python_parameter_suggestion": "alpha=0.18,hatch='//'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c09_anchors",
+      "palette_name": "CNS C09 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 12
+      },
+      "palette_type": "neutral",
+      "colors": [
+        "#B8C2CC",
+        "#607080",
+        "#1F2933"
+      ],
+      "suitable_data": [
+        "continuous",
+        "方向+大小"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C09",
+        "variable_scene": "矢量场/运动方向",
+        "low_semantics": "弱/短",
+        "center_semantics": "—",
+        "high_semantics": "强/长"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "箭头密度应自适应，禁止铺满遮挡底图"
+      ],
+      "variable_tags": [
+        "vector_field"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "场色图上优先黑/白",
+      "non_color_redundancy": [
+        "箭头方向+长度"
+      ],
+      "constraints": {
+        "colorblind": "颜色非必要",
+        "grayscale": "线宽可恢复",
+        "python_parameter_suggestion": "quiver_color='auto_contrast'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c10_anchors",
+      "palette_name": "CNS C10 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 13
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#4477AA",
+        "#CCBB44",
+        "#EE6677"
+      ],
+      "suitable_data": [
+        "categorical",
+        "名义分类"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C10",
+        "variable_scene": "矿物相/地层/阶段",
+        "low_semantics": "相A",
+        "center_semantics": "—",
+        "high_semantics": "相N"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "面积图中大面积色块应降低饱和度"
+      ],
+      "variable_tags": [
+        "general"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白",
+      "non_color_redundancy": [
+        "直接缩写+纹理"
+      ],
+      "constraints": {
+        "colorblind": "相邻色可分",
+        "grayscale": "纹理可恢复",
+        "python_parameter_suggestion": "palette='tol_muted'"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c11_anchors",
+      "palette_name": "CNS C11 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 14
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#440154",
+        "#21918C",
+        "#FDE725"
+      ],
+      "suitable_data": [
+        "continuous",
+        "计数或密度"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C11",
+        "variable_scene": "事件密度/点云",
+        "low_semantics": "稀疏",
+        "center_semantics": "中",
+        "high_semantics": "密集"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "单事件类别和密度不能共用同一色带"
+      ],
+      "variable_tags": [
+        "density",
+        "event_density",
+        "point_cloud"
+      ],
+      "center_policy": "conditional",
+      "center_value": 0.0,
+      "background_strategy": "灰度底图",
+      "non_color_redundancy": [
+        "透明度+点大小+等密线"
+      ],
+      "constraints": {
+        "colorblind": "点云叠加后仍可排序",
+        "grayscale": "密度等值线可恢复",
+        "python_parameter_suggestion": "alpha_by_density=True"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cns_c12_anchors",
+      "palette_name": "CNS C12 anchors",
+      "source": {
+        "type": "workbook_curated",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 15
+      },
+      "palette_type": "composite",
+      "colors": [
+        "#DDE7EC",
+        "#70A6B1",
+        "#1D6673"
+      ],
+      "suitable_data": [
+        "continuous",
+        "连续体+遮挡"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C12",
+        "variable_scene": "三维等值体/隐藏结构",
+        "low_semantics": "外层/低值",
+        "center_semantics": "阈值",
+        "high_semantics": "内层/高值"
+      },
+      "notes": [
+        "Three curated design anchors from the workbook; not a full sampled colormap.",
+        "透明度上限和绘制顺序必须由遮挡策略控制"
+      ],
+      "variable_tags": [
+        "three_dimensional"
+      ],
+      "center_policy": "metadata",
+      "center_value": null,
+      "background_strategy": "浅灰/深灰可切换",
+      "non_color_redundancy": [
+        "剖切面+轮廓+深度尺"
+      ],
+      "constraints": {
+        "colorblind": "不得只用红绿体块",
+        "grayscale": "轮廓/剖面可恢复",
+        "python_parameter_suggestion": "alpha<=0.45,show_slice=True"
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "cork",
+      "palette_name": "cork",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 7
+      },
+      "palette_type": "diverging",
+      "colors": [
+        "#263C19",
+        "#78936C",
+        "#F2F2F2",
+        "#9B7C95",
+        "#3C1737"
+      ],
+      "suitable_data": [
+        "continuous",
+        "正负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "scientific_reference": {
+        "rule_id": "C04",
+        "variable_scene": "速度/密度异常",
+        "low_semantics": "负异常",
+        "center_semantics": "0/参考模型",
+        "high_semantics": "正异常"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "地震学正负颜色方向需允许领域约定切换"
+      ],
+      "variable_tags": [
+        "anomaly",
+        "velocity",
+        "density"
+      ],
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "background_strategy": "中性白/浅灰",
+      "non_color_redundancy": [
+        "零等值线+正负符号"
+      ],
+      "constraints": {
+        "colorblind": "两端在色觉缺陷下可分",
+        "grayscale": "两端明度有差或加线"
+      },
+      "backend_names": {
+        "matplotlib": "cork",
+        "pygmt": "cork"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "greys",
+      "palette_name": "Greys",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 11
+      },
+      "palette_type": "neutral",
+      "colors": [
+        "#F7F7F7",
+        "#CCCCCC",
+        "#969696",
+        "#525252",
+        "#111111"
+      ],
+      "suitable_data": [
+        "continuous",
+        "范围或概率"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C08",
+        "variable_scene": "不确定性/置信区间",
+        "low_semantics": "低不确定性",
+        "center_semantics": "—",
+        "high_semantics": "高不确定性"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "透明度不能同时表示物质状态和不确定性"
+      ],
+      "variable_tags": [
+        "uncertainty"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "主数据颜色不变",
+      "non_color_redundancy": [
+        "误差棒",
+        "阴影",
+        "线型"
+      ],
+      "constraints": {
+        "colorblind": "不能只靠透明度",
+        "grayscale": "边界可见"
+      },
+      "backend_names": {
+        "matplotlib": "Greys",
+        "pygmt": "Greys"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "inferno",
+      "palette_name": "inferno",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 6
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#000004",
+        "#420A68",
+        "#932667",
+        "#DD513A",
+        "#FCA50A",
+        "#FCFFA4"
+      ],
+      "suitable_data": [
+        "continuous",
+        "单向连续",
+        "计数或密度"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C03",
+        "variable_scene": "温度",
+        "low_semantics": "冷",
+        "center_semantics": "中温",
+        "high_semantics": "热"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "避免jet和蓝绿黄红彩虹"
+      ],
+      "variable_tags": [
+        "temperature",
+        "density",
+        "event_density",
+        "point_cloud"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白或深灰；依图面选择",
+      "non_color_redundancy": [
+        "等温线+数值标签"
+      ],
+      "constraints": {
+        "colorblind": "色相与明度均可排序",
+        "grayscale": "必须明度单调"
+      },
+      "backend_names": {
+        "matplotlib": "inferno",
+        "pygmt": "inferno"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "magma",
+      "palette_name": "magma",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 6
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#000004",
+        "#3B0F70",
+        "#8C2981",
+        "#DE4968",
+        "#FE9F6D",
+        "#FCFDBF"
+      ],
+      "suitable_data": [
+        "continuous",
+        "单向连续",
+        "非负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C03",
+        "variable_scene": "温度",
+        "low_semantics": "冷",
+        "center_semantics": "中温",
+        "high_semantics": "热"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "避免jet和蓝绿黄红彩虹"
+      ],
+      "variable_tags": [
+        "temperature",
+        "concentration",
+        "melt_fraction",
+        "thickness"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白或深灰；依图面选择",
+      "non_color_redundancy": [
+        "等温线+数值标签"
+      ],
+      "constraints": {
+        "colorblind": "色相与明度均可排序",
+        "grayscale": "必须明度单调"
+      },
+      "backend_names": {
+        "matplotlib": "magma",
+        "pygmt": "magma"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "okabe_ito",
+      "palette_name": "Okabe–Ito",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 4
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#E69F00",
+        "#56B4E9",
+        "#009E73",
+        "#F0E442",
+        "#0072B2",
+        "#D55E00",
+        "#CC79A7",
+        "#000000"
+      ],
+      "suitable_data": [
+        "categorical",
+        "名义分类"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C01",
+        "variable_scene": "地质单元/样品类别",
+        "low_semantics": "类别A",
+        "center_semantics": "—",
+        "high_semantics": "类别N"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "类别数>7时优先分面或合并层级"
+      ],
+      "variable_tags": [
+        "geology",
+        "sample_category"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白或灰度底图",
+      "non_color_redundancy": [
+        "形状+纹理+轮廓"
+      ],
+      "constraints": {
+        "colorblind": "任意相邻类别可区分",
+        "grayscale": "轮廓/纹理可恢复"
+      },
+      "backend_names": {
+        "matplotlib": "Okabe–Ito",
+        "pygmt": "Okabe–Ito"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "paper_p01_f01_v01",
+      "palette_name": "P01-F01 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 4,
+        "figure_id": "P01-F01",
+        "paper_id": "P01",
+        "doi": "10.1038/s41586-025-09668-7",
+        "url": "https://www.nature.com/articles/s41586-025-09668-7",
+        "exact_author_color": false
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#B8BEC2",
+        "#86B886",
+        "#B86D6D",
+        "#0072B2",
+        "#CC79A7"
+      ],
+      "suitable_data": [
+        "categorical",
+        "分类+中性底图"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "figure_id": "P01-F01",
+        "figure_number": "Fig. 1",
+        "scientific_domain": "构造地质/地震学",
+        "scientific_variables": "地质单元/台站类别"
+      },
+      "notes": [
+        "用蓝、橙、紫红三组色，并把网络编码落实到形状/字母；地质面透明度35–55%",
+        "地图背景≤30%视觉权重；专题层须具备形状冗余",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "geology"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "三角",
+        "圆",
+        "方、线型、轮廓、直接标签"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止纯彩底图",
+          "禁止仅靠颜色区分台站网络"
+        ],
+        "risk": "风险：红/洋红接近，多网络三角在缩小时过度依赖色相"
+      },
+      "quality_scores": {
+        "colorblind": 4,
+        "grayscale": 3,
+        "small_screen": 3,
+        "semantic": 5,
+        "hierarchy": 4.5,
+        "minimalism": 3.5,
+        "ai_template": 5,
+        "overall": 4
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p01_f03_v01",
+      "palette_name": "P01-F03 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 6,
+        "figure_id": "P01-F03",
+        "paper_id": "P01",
+        "doi": "10.1038/s41586-025-09668-7",
+        "url": "https://www.nature.com/articles/s41586-025-09668-7",
+        "exact_author_color": false
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#CC79A7",
+        "#F3E9A6"
+      ],
+      "suitable_data": [
+        "continuous",
+        "多类别曲线+区间阴影"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "figure_id": "P01-F03",
+        "figure_number": "Fig. 3",
+        "scientific_domain": "地震学/热结构",
+        "scientific_variables": "区域、Vs、温度、Moho、LAB"
+      },
+      "notes": [
+        "采用Okabe–Ito并叠加线型；范围带透明度15–25%；区域名直接标注",
+        "同一科学变量跨面板必须同色同线型",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "temperature"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "实",
+        "虚",
+        "点划线、范围带、误差棒、面板位置"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止7条同线型彩色曲线",
+          "禁止高饱和范围带"
+        ],
+        "risk": "风险：绿/橙/红接近；七面板在小屏拥挤"
+      },
+      "quality_scores": {
+        "colorblind": 3.5,
+        "grayscale": 3,
+        "small_screen": 2.5,
+        "semantic": 4.5,
+        "hierarchy": 4,
+        "minimalism": 3.5,
+        "ai_template": 4.5,
+        "overall": 3.642857142857143
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p01_f04_v01",
+      "palette_name": "P01-F04 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 12,
+        "figure_id": "P01-F04",
+        "paper_id": "P01",
+        "doi": "10.1038/s41586-025-09668-7",
+        "url": "https://www.nature.com/articles/s41586-025-09668-7",
+        "exact_author_color": false
+      },
+      "palette_type": "composite",
+      "colors": [
+        "#6FA8DC",
+        "#E76F51",
+        "#6C5AA8",
+        "#E9C46A",
+        "#F0F0F0"
+      ],
+      "suitable_data": [
+        "categorical",
+        "三维语义分类色+渐变"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "figure_id": "P01-F04",
+        "figure_number": "Fig. 4",
+        "scientific_domain": "构造地质/岩石圈动力学",
+        "scientific_variables": "冷/未改造岩石圈、热地幔、现代裂谷、古裂谷"
+      },
+      "notes": [
+        "现代裂谷改紫蓝；热地幔用橙红；古裂谷黄降低饱和并加黑边",
+        "三维概念图必须标深度、视角或垂向夸张",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "general"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "体块轮廓、纹理、深度位置、直接标签"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止依赖光影替代数值色标",
+          "禁止过度透视夸张"
+        ],
+        "risk": "风险：红/洋红相近，黄色古裂谷过强，局部文字多"
+      },
+      "quality_scores": {
+        "colorblind": 4,
+        "grayscale": 3,
+        "small_screen": 3.5,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.214285714285714
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p02_f01_v01",
+      "palette_name": "P02-F01 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 5,
+        "figure_id": "P02-F01",
+        "paper_id": "P02",
+        "doi": "10.1038/s41586-024-08316-w",
+        "url": "https://www.nature.com/articles/s41586-024-08316-w",
+        "exact_author_color": false
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#ECECEC",
+        "#B77900",
+        "#CC79A7",
+        "#0072B2",
+        "#5B6570"
+      ],
+      "suitable_data": [
+        "categorical",
+        "分类色+统计中性线"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "figure_id": "P02-F01",
+        "figure_number": "Fig. 1",
+        "scientific_domain": "地球化学/成矿学",
+        "scientific_variables": "碳酸岩/矿床/克拉通橄榄岩；距离CDF"
+      },
+      "notes": [
+        "点加白/黑轮廓；保持圆/方；不要错误引入点大小作为数量",
+        "全球分布图默认使用浅灰陆地与白色海洋",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "general"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "圆",
+        "方、实",
+        "虚线、轮廓"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止无意义点大小",
+          "禁止饱和世界底图"
+        ],
+        "risk": "风险：密集区遮挡，洋红小方与蓝圆缩小时接近"
+      },
+      "quality_scores": {
+        "colorblind": 4.5,
+        "grayscale": 3.5,
+        "small_screen": 3,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.285714285714286
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p02_f02_v01",
+      "palette_name": "P02-F02 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 8,
+        "figure_id": "P02-F02",
+        "paper_id": "P02",
+        "doi": "10.1038/s41586-024-08316-w",
+        "url": "https://www.nature.com/articles/s41586-024-08316-w",
+        "exact_author_color": false
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#145DA0",
+        "#E69F00",
+        "#A9C7E8",
+        "#8C8C8C",
+        "#FFFFFF"
+      ],
+      "suitable_data": [
+        "categorical",
+        "二分类色+形状冗余"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "figure_id": "P02-F02",
+        "figure_number": "Fig. 2",
+        "scientific_domain": "地球化学/岩石学",
+        "scientific_variables": "克拉通/非克拉通样品、压力、硫含量"
+      },
+      "notes": [
+        "淡黄改橙并加深边框；保留空心/实心与圆/三角/菱形",
+        "样本类别≥2时优先颜色+形状双编码",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "sample_category"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "空心",
+        "实心、点形、对数轴、误差棒"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止只用蓝",
+          "黄区分类别",
+          "禁止省略对数轴标识"
+        ],
+        "risk": "风险：淡黄空心点在白底对比偏低"
+      },
+      "quality_scores": {
+        "colorblind": 5,
+        "grayscale": 4,
+        "small_screen": 3.5,
+        "semantic": 5,
+        "hierarchy": 4.5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.428571428571429
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p02_f04_v01",
+      "palette_name": "P02-F04 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 7,
+        "figure_id": "P02-F04",
+        "paper_id": "P02",
+        "doi": "10.1038/s41586-024-08316-w",
+        "url": "https://www.nature.com/articles/s41586-024-08316-w",
+        "exact_author_color": false
+      },
+      "palette_type": "composite",
+      "colors": [
+        "#74A9B0",
+        "#0077A8",
+        "#F06A91",
+        "#7A4FA3",
+        "#F28E2B"
+      ],
+      "suitable_data": [
+        "continuous",
+        "组合语义色"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "figure_id": "P02-F04",
+        "figure_number": "Fig. 4",
+        "scientific_domain": "地球化学/成矿动力学",
+        "scientific_variables": "克拉通域、富硫根、热上涌、两类熔体"
+      },
+      "notes": [
+        "富硫根加深色轮廓；两类熔体用紫/橙；背景域增加纹理而非继续加色",
+        "机制图每种颜色只承担一个科学概念",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "melt_fraction"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "边界、纹理、箭头形态、直接标注"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止用透明度表示不确定性与物质状态两个含义"
+        ],
+        "risk": "风险：青/深蓝灰度层次压缩；箭头颜色较多"
+      },
+      "quality_scores": {
+        "colorblind": 4,
+        "grayscale": 3,
+        "small_screen": 3.5,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.214285714285714
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p03_f04_v01",
+      "palette_name": "P03-F04 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 13,
+        "figure_id": "P03-F04",
+        "paper_id": "P03",
+        "doi": "10.1038/s41586-025-09525-7",
+        "url": "https://www.nature.com/articles/s41586-025-09525-7",
+        "exact_author_color": false
+      },
+      "palette_type": "composite",
+      "colors": [
+        "#63B7AF",
+        "#2A6FBB",
+        "#E58B2A",
+        "#D9C84A",
+        "#5B3C88"
+      ],
+      "suitable_data": [
+        "continuous",
+        "连续速度场+透明体+点云"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "figure_id": "P03-F04",
+        "figure_number": "Fig. 4",
+        "scientific_domain": "火山学/地震层析",
+        "scientific_variables": "P波速度、储库状态、地震时间/阶段、断层"
+      },
+      "notes": [
+        "储库用蓝/橙；点云用单调时间色；降低等值体不透明度并提供剖切面",
+        "3D多源图需设置遮挡优先级和透明度上限",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "velocity",
+        "time"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "透明度、球形、点大小、深度、箭头、标签"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止多种变量共享同一彩虹色带",
+          "禁止隐藏色标量程"
+        ],
+        "risk": "风险：红绿储库、多色点云、透明体遮挡深部事件"
+      },
+      "quality_scores": {
+        "colorblind": 3.5,
+        "grayscale": 2.5,
+        "small_screen": 3,
+        "semantic": 5,
+        "hierarchy": 4.5,
+        "minimalism": 3.5,
+        "ai_template": 5,
+        "overall": 3.857142857142857
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p04_f03_v01",
+      "palette_name": "P04-F03 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 11,
+        "figure_id": "P04-F03",
+        "paper_id": "P04",
+        "doi": "10.1038/s41586-025-09582-y",
+        "url": "https://www.nature.com/articles/s41586-025-09582-y",
+        "exact_author_color": false
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#143D59",
+        "#3B8EA5",
+        "#F2D35E",
+        "#A64B2A",
+        "#D9D9D9"
+      ],
+      "suitable_data": [
+        "continuous",
+        "多个连续场+阶段叙事"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "figure_id": "P04-F03",
+        "figure_number": "Fig. 3",
+        "scientific_domain": "行星演化/地球化学",
+        "scientific_variables": "地壳/岩浆海厚度、Th浓度、PCS阶段"
+      },
+      "notes": [
+        "厚度统一cividis；Th用magma；零值与掩膜使用不同纹理/底色",
+        "多阶段证据链需在标题、色标和空间基准上保持一致",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "concentration",
+        "thickness"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "阶段标题、盆缘线、掩膜纹理、同构坐标"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止无说明白色掩膜",
+          "禁止相同变量跨面板使用不同范围"
+        ],
+        "risk": "风险：白色可能表示零值或无数据；多量程易误比较"
+      },
+      "quality_scores": {
+        "colorblind": 3.5,
+        "grayscale": 2.5,
+        "small_screen": 2.5,
+        "semantic": 4.5,
+        "hierarchy": 4.5,
+        "minimalism": 3,
+        "ai_template": 5,
+        "overall": 3.642857142857143
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p04_f04_v01",
+      "palette_name": "P04-F04 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 9,
+        "figure_id": "P04-F04",
+        "paper_id": "P04",
+        "doi": "10.1038/s41586-025-09582-y",
+        "url": "https://www.nature.com/articles/s41586-025-09582-y",
+        "exact_author_color": false
+      },
+      "palette_type": "neutral",
+      "colors": [
+        "#111111",
+        "#5F6368",
+        "#B8B8B8",
+        "#FFFFFF",
+        "#5E3C99"
+      ],
+      "suitable_data": [
+        "continuous",
+        "近单色/灰度"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "figure_id": "P04-F04",
+        "figure_number": "Fig. 4",
+        "scientific_domain": "行星地球化学",
+        "scientific_variables": "Th、Ti、PCS模型族、SPA/Imbrium约束"
+      },
+      "notes": [
+        "保留近单色；模型族用实/虚/点划线；唯一强调色用深蓝或紫",
+        "定量图默认先尝试灰度可读，再决定是否加色",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "general"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "误差棒、线型、约束窗、直接标签"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止为每条模型曲线分配鲜艳颜色"
+        ],
+        "risk": "风险：小屏上误差棒端帽和灰色框边界偏细"
+      },
+      "quality_scores": {
+        "colorblind": 5,
+        "grayscale": 5,
+        "small_screen": 4.5,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 5,
+        "ai_template": 5,
+        "overall": 4.928571428571429
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "paper_p05_f01_v01",
+      "palette_name": "P05-F01 curated design card",
+      "source": {
+        "type": "paper_derived_visual_approximation",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "配色深度分析",
+        "row": 10,
+        "figure_id": "P05-F01",
+        "paper_id": "P05",
+        "doi": "10.1038/s41586-025-08701-z",
+        "url": "https://www.nature.com/articles/s41586-025-08701-z",
+        "exact_author_color": false
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#00204C",
+        "#7A7A37",
+        "#FDE737",
+        "#420A68",
+        "#F1605D"
+      ],
+      "suitable_data": [
+        "continuous",
+        "多物理场连续色"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "figure_id": "P05-F01",
+        "figure_number": "Fig. 1",
+        "scientific_domain": "地球动力学/岩浆海",
+        "scientific_variables": "熔体比例、温度、FeO、时间、流动"
+      },
+      "notes": [
+        "熔体用cividis；温度用inferno；FeO用batlow；每行固定范围并标单位",
+        "同一变量跨时间必须固定色标范围与归一化方式",
+        "Workbook colors are visual design approximations, not exact author vector colors."
+      ],
+      "variable_tags": [
+        "temperature",
+        "time",
+        "melt_fraction"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": null,
+      "non_color_redundancy": [
+        "固定行列、流矢量、等值线、时间箭头"
+      ],
+      "constraints": {
+        "forbid": [
+          "禁止jet",
+          "rainbow",
+          "禁止每个时间片自动缩放色标"
+        ],
+        "risk": "风险：红绿色盲和灰度排序失败；三行色带互相竞争"
+      },
+      "quality_scores": {
+        "colorblind": 2,
+        "grayscale": 1.5,
+        "small_screen": 2,
+        "semantic": 4,
+        "hierarchy": 5,
+        "minimalism": 3,
+        "ai_template": 5,
+        "overall": 3.2142857142857144
+      },
+      "status": "experimental"
+    },
+    {
+      "palette_id": "rdbu_r",
+      "palette_name": "RdBu_r",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 7
+      },
+      "palette_type": "diverging",
+      "colors": [
+        "#2166AC",
+        "#67A9CF",
+        "#F7F7F7",
+        "#EF8A62",
+        "#B2182B"
+      ],
+      "suitable_data": [
+        "continuous",
+        "正负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "scientific_reference": {
+        "rule_id": "C04",
+        "variable_scene": "速度/密度异常",
+        "low_semantics": "负异常",
+        "center_semantics": "0/参考模型",
+        "high_semantics": "正异常"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "地震学正负颜色方向需允许领域约定切换"
+      ],
+      "variable_tags": [
+        "anomaly",
+        "velocity",
+        "density"
+      ],
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "background_strategy": "中性白/浅灰",
+      "non_color_redundancy": [
+        "零等值线+正负符号"
+      ],
+      "constraints": {
+        "colorblind": "两端在色觉缺陷下可分",
+        "grayscale": "两端明度有差或加线"
+      },
+      "backend_names": {
+        "matplotlib": "RdBu_r",
+        "pygmt": "RdBu_r"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "tab10",
+      "palette_name": "tab10",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 4
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#1F77B4",
+        "#FF7F0E",
+        "#2CA02C",
+        "#D62728",
+        "#9467BD",
+        "#8C564B",
+        "#E377C2",
+        "#7F7F7F",
+        "#BCBD22",
+        "#17BECF"
+      ],
+      "suitable_data": [
+        "categorical",
+        "名义分类"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C01",
+        "variable_scene": "地质单元/样品类别",
+        "low_semantics": "类别A",
+        "center_semantics": "—",
+        "high_semantics": "类别N"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "类别数>7时优先分面或合并层级"
+      ],
+      "variable_tags": [
+        "geology",
+        "sample_category"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白或灰度底图",
+      "non_color_redundancy": [
+        "形状+纹理+轮廓"
+      ],
+      "constraints": {
+        "colorblind": "任意相邻类别可区分",
+        "grayscale": "轮廓/纹理可恢复"
+      },
+      "backend_names": {
+        "matplotlib": "tab10",
+        "pygmt": "tab10"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "tol_muted",
+      "palette_name": "Tol muted",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 13
+      },
+      "palette_type": "categorical",
+      "colors": [
+        "#332288",
+        "#88CCEE",
+        "#44AA99",
+        "#117733",
+        "#999933",
+        "#DDCC77",
+        "#CC6677",
+        "#882255",
+        "#AA4499"
+      ],
+      "suitable_data": [
+        "categorical",
+        "名义分类"
+      ],
+      "recommended_focus": [
+        "neutral"
+      ],
+      "scientific_reference": {
+        "rule_id": "C10",
+        "variable_scene": "矿物相/地层/阶段",
+        "low_semantics": "相A",
+        "center_semantics": "—",
+        "high_semantics": "相N"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "面积图中大面积色块应降低饱和度"
+      ],
+      "variable_tags": [
+        "general"
+      ],
+      "center_policy": "none",
+      "center_value": null,
+      "background_strategy": "白",
+      "non_color_redundancy": [
+        "直接缩写+纹理"
+      ],
+      "constraints": {
+        "colorblind": "相邻色可分",
+        "grayscale": "纹理可恢复"
+      },
+      "backend_names": {
+        "matplotlib": "Tol muted",
+        "pygmt": "Tol muted"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "vik",
+      "palette_name": "vik",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 7
+      },
+      "palette_type": "diverging",
+      "colors": [
+        "#001260",
+        "#2C6DB2",
+        "#F2F2F2",
+        "#D9822B",
+        "#590007"
+      ],
+      "suitable_data": [
+        "continuous",
+        "正负连续"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low",
+        "both"
+      ],
+      "scientific_reference": {
+        "rule_id": "C04",
+        "variable_scene": "速度/密度异常",
+        "low_semantics": "负异常",
+        "center_semantics": "0/参考模型",
+        "high_semantics": "正异常"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "地震学正负颜色方向需允许领域约定切换"
+      ],
+      "variable_tags": [
+        "anomaly",
+        "velocity",
+        "density",
+        "residual",
+        "deformation"
+      ],
+      "center_policy": "fixed",
+      "center_value": 0.0,
+      "background_strategy": "中性白/浅灰",
+      "non_color_redundancy": [
+        "零等值线+正负符号"
+      ],
+      "constraints": {
+        "colorblind": "两端在色觉缺陷下可分",
+        "grayscale": "两端明度有差或加线"
+      },
+      "backend_names": {
+        "matplotlib": "vik",
+        "pygmt": "vik"
+      },
+      "status": "active"
+    },
+    {
+      "palette_id": "viridis",
+      "palette_name": "viridis",
+      "source": {
+        "type": "builtin_reference",
+        "workbook": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+        "sheet": "科学变量色彩规则",
+        "row": 10
+      },
+      "palette_type": "sequential",
+      "colors": [
+        "#440154",
+        "#414487",
+        "#2A788E",
+        "#22A884",
+        "#7AD151",
+        "#FDE725"
+      ],
+      "suitable_data": [
+        "continuous",
+        "非负连续",
+        "计数或密度"
+      ],
+      "recommended_focus": [
+        "neutral",
+        "high",
+        "low"
+      ],
+      "scientific_reference": {
+        "rule_id": "C07",
+        "variable_scene": "浓度/熔体比例/厚度",
+        "low_semantics": "低/零",
+        "center_semantics": "中",
+        "high_semantics": "高"
+      },
+      "notes": [
+        "Colors are compact display anchors; use the backend's full colormap for rendering.",
+        "若存在阈值，阈值需用等值线而非突变彩虹"
+      ],
+      "variable_tags": [
+        "concentration",
+        "melt_fraction",
+        "thickness",
+        "density",
+        "event_density",
+        "point_cloud"
+      ],
+      "center_policy": "conditional",
+      "center_value": 0.0,
+      "background_strategy": "白/浅灰",
+      "non_color_redundancy": [
+        "等值线+数值刻度"
+      ],
+      "constraints": {
+        "colorblind": "低中高可辨",
+        "grayscale": "明度单调"
+      },
+      "backend_names": {
+        "matplotlib": "viridis",
+        "pygmt": "viridis"
+      },
+      "status": "active"
+    }
+  ]
+}

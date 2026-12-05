@@ -1,0 +1,664 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-10-29T15:28:10+00:00",
+  "generated_from": "CNS地学智能绘图设计数据库_v3_CNS典型图与配色规范.xlsx",
+  "excel_read_only": true,
+  "source_validation": {
+    "error_count": 3,
+    "warning_count": 1,
+    "issues": [
+      {
+        "severity": "error",
+        "code": "possible_column_shift",
+        "message": "priority must look like P0/P1, found 'if min_value>=0 and not categorical'.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "error",
+        "code": "possible_column_shift",
+        "message": "Palette rule is missing pseudo_condition.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "error",
+        "code": "unsafe_accessibility_fallback",
+        "message": "jet/rainbow appears in accessibility_fallback.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {}
+      },
+      {
+        "severity": "warning",
+        "code": "possible_column_shift",
+        "message": "forbid contains a function-like value.",
+        "location": "Python规则库:15 (R-COLOR-02)",
+        "context": {
+          "value": "select_sequential_palette"
+        }
+      }
+    ]
+  },
+  "palette_evidence": [
+    {
+      "evidence_id": "rule-c01",
+      "palette_ids": [
+        "cns_c01_anchors",
+        "okabe_ito",
+        "tab10"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 4,
+      "selection_reason": "类别数>7时优先分面或合并层级",
+      "variable_scene": "地质单元/样品类别",
+      "data_property": "名义分类",
+      "constraints": {
+        "colorblind": "任意相邻类别可区分",
+        "grayscale": "轮廓/纹理可恢复",
+        "background": "白或灰度底图"
+      }
+    },
+    {
+      "evidence_id": "rule-c02",
+      "palette_ids": [
+        "cns_c02_anchors",
+        "cividis",
+        "batlow"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 5,
+      "selection_reason": "自然地形色仅用于地形语义，不用于任意变量",
+      "variable_scene": "地形/水深",
+      "data_property": "单向连续",
+      "constraints": {
+        "colorblind": "避免红绿主梯度",
+        "grayscale": "明度单调",
+        "background": "专题层需高于底图对比"
+      }
+    },
+    {
+      "evidence_id": "rule-c03",
+      "palette_ids": [
+        "cns_c03_anchors",
+        "inferno",
+        "magma"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 6,
+      "selection_reason": "避免jet和蓝绿黄红彩虹",
+      "variable_scene": "温度",
+      "data_property": "单向连续",
+      "constraints": {
+        "colorblind": "色相与明度均可排序",
+        "grayscale": "必须明度单调",
+        "background": "白或深灰；依图面选择"
+      }
+    },
+    {
+      "evidence_id": "rule-c04",
+      "palette_ids": [
+        "cns_c04_anchors",
+        "vik",
+        "cork",
+        "rdbu_r"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 7,
+      "selection_reason": "地震学正负颜色方向需允许领域约定切换",
+      "variable_scene": "速度/密度异常",
+      "data_property": "正负连续",
+      "constraints": {
+        "colorblind": "两端在色觉缺陷下可分",
+        "grayscale": "两端明度有差或加线",
+        "background": "中性白/浅灰"
+      }
+    },
+    {
+      "evidence_id": "rule-c05",
+      "palette_ids": [
+        "cns_c05_anchors",
+        "vik",
+        "broc"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 8,
+      "selection_reason": "范围不对称时仍应固定零点，不得用顺序色",
+      "variable_scene": "地表形变/残差",
+      "data_property": "正负连续",
+      "constraints": {
+        "colorblind": "禁红绿分歧",
+        "grayscale": "零点清楚",
+        "background": "灰度地形"
+      }
+    },
+    {
+      "evidence_id": "rule-c06",
+      "palette_ids": [
+        "cns_c06_anchors",
+        "cividis",
+        "batlow"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 9,
+      "selection_reason": "跨面板同一时间变量必须同方向同范围",
+      "variable_scene": "深度/年龄/时间",
+      "data_property": "有序连续",
+      "constraints": {
+        "colorblind": "必须单调可排序",
+        "grayscale": "明度单调",
+        "background": "低饱和背景"
+      }
+    },
+    {
+      "evidence_id": "rule-c07",
+      "palette_ids": [
+        "cns_c07_anchors",
+        "magma",
+        "viridis",
+        "cividis"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 10,
+      "selection_reason": "若存在阈值，阈值需用等值线而非突变彩虹",
+      "variable_scene": "浓度/熔体比例/厚度",
+      "data_property": "非负连续",
+      "constraints": {
+        "colorblind": "低中高可辨",
+        "grayscale": "明度单调",
+        "background": "白/浅灰"
+      }
+    },
+    {
+      "evidence_id": "rule-c08",
+      "palette_ids": [
+        "cns_c08_anchors",
+        "greys"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 11,
+      "selection_reason": "透明度不能同时表示物质状态和不确定性",
+      "variable_scene": "不确定性/置信区间",
+      "data_property": "范围或概率",
+      "constraints": {
+        "colorblind": "不能只靠透明度",
+        "grayscale": "边界可见",
+        "background": "主数据颜色不变"
+      }
+    },
+    {
+      "evidence_id": "rule-c09",
+      "palette_ids": [
+        "cns_c09_anchors"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 12,
+      "selection_reason": "箭头密度应自适应，禁止铺满遮挡底图",
+      "variable_scene": "矢量场/运动方向",
+      "data_property": "方向+大小",
+      "constraints": {
+        "colorblind": "颜色非必要",
+        "grayscale": "线宽可恢复",
+        "background": "场色图上优先黑/白"
+      }
+    },
+    {
+      "evidence_id": "rule-c10",
+      "palette_ids": [
+        "cns_c10_anchors",
+        "tol_muted"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 13,
+      "selection_reason": "面积图中大面积色块应降低饱和度",
+      "variable_scene": "矿物相/地层/阶段",
+      "data_property": "名义分类",
+      "constraints": {
+        "colorblind": "相邻色可分",
+        "grayscale": "纹理可恢复",
+        "background": "白"
+      }
+    },
+    {
+      "evidence_id": "rule-c11",
+      "palette_ids": [
+        "cns_c11_anchors",
+        "inferno",
+        "viridis"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 14,
+      "selection_reason": "单事件类别和密度不能共用同一色带",
+      "variable_scene": "事件密度/点云",
+      "data_property": "计数或密度",
+      "constraints": {
+        "colorblind": "点云叠加后仍可排序",
+        "grayscale": "密度等值线可恢复",
+        "background": "灰度底图"
+      }
+    },
+    {
+      "evidence_id": "rule-c12",
+      "palette_ids": [
+        "cns_c12_anchors"
+      ],
+      "source": "scientific_variable_color_rule",
+      "source_sheet": "科学变量色彩规则",
+      "source_row": 15,
+      "selection_reason": "透明度上限和绘制顺序必须由遮挡策略控制",
+      "variable_scene": "三维等值体/隐藏结构",
+      "data_property": "连续体+遮挡",
+      "constraints": {
+        "colorblind": "不得只用红绿体块",
+        "grayscale": "轮廓/剖面可恢复",
+        "background": "浅灰/深灰可切换"
+      }
+    },
+    {
+      "evidence_id": "figure-p01_f01",
+      "palette_ids": [
+        "paper_p01_f01_v01",
+        "okabe_ito"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 4,
+      "figure_id": "P01-F01",
+      "paper_id": "P01",
+      "paper_title": "The importance of past rifting in large igneous province development",
+      "doi": "10.1038/s41586-025-09668-7",
+      "source_url": "https://www.nature.com/articles/s41586-025-09668-7",
+      "selection_reason": "用蓝、橙、紫红三组色，并把网络编码落实到形状/字母；地质面透明度35–55%",
+      "original_color_structure": "灰度地形压低存在感；绿、棕红、深灰面；洋红轮廓；红黄紫蓝三角",
+      "risk": "风险：红/洋红接近，多网络三角在缩小时过度依赖色相",
+      "constraints": {
+        "forbid": [
+          "禁止纯彩底图",
+          "禁止仅靠颜色区分台站网络"
+        ],
+        "redundancy": [
+          "三角",
+          "圆",
+          "方、线型、轮廓、直接标签"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 4,
+        "grayscale": 3,
+        "small_screen": 3,
+        "semantic": 5,
+        "hierarchy": 4.5,
+        "minimalism": 3.5,
+        "ai_template": 5,
+        "overall": 4
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p02_f01",
+      "palette_ids": [
+        "paper_p02_f01_v01",
+        "okabe_ito"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 5,
+      "figure_id": "P02-F01",
+      "paper_id": "P02",
+      "paper_title": "Sulfide-rich continental roots at cratonic margins formed by carbonated melts",
+      "doi": "10.1038/s41586-024-08316-w",
+      "source_url": "https://www.nature.com/articles/s41586-024-08316-w",
+      "selection_reason": "点加白/黑轮廓；保持圆/方；不要错误引入点大小作为数量",
+      "original_color_structure": "棕圆、洋红方、蓝圆、浅灰克拉通；CDF实线对灰虚线",
+      "risk": "风险：密集区遮挡，洋红小方与蓝圆缩小时接近",
+      "constraints": {
+        "forbid": [
+          "禁止无意义点大小",
+          "禁止饱和世界底图"
+        ],
+        "redundancy": [
+          "圆",
+          "方、实",
+          "虚线、轮廓"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 4.5,
+        "grayscale": 3.5,
+        "small_screen": 3,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.285714285714286
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p01_f03",
+      "palette_ids": [
+        "paper_p01_f03_v01",
+        "okabe_ito"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 6,
+      "figure_id": "P01-F03",
+      "paper_id": "P01",
+      "paper_title": "The importance of past rifting in large igneous province development",
+      "doi": "10.1038/s41586-025-09668-7",
+      "source_url": "https://www.nature.com/articles/s41586-025-09668-7",
+      "selection_reason": "采用Okabe–Ito并叠加线型；范围带透明度15–25%；区域名直接标注",
+      "original_color_structure": "蓝绿橙紫红曲线；灰Moho带；淡黄LAB带；紫虚线",
+      "risk": "风险：绿/橙/红接近；七面板在小屏拥挤",
+      "constraints": {
+        "forbid": [
+          "禁止7条同线型彩色曲线",
+          "禁止高饱和范围带"
+        ],
+        "redundancy": [
+          "实",
+          "虚",
+          "点划线、范围带、误差棒、面板位置"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 3.5,
+        "grayscale": 3,
+        "small_screen": 2.5,
+        "semantic": 4.5,
+        "hierarchy": 4,
+        "minimalism": 3.5,
+        "ai_template": 4.5,
+        "overall": 3.642857142857143
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p02_f04",
+      "palette_ids": [
+        "paper_p02_f04_v01"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 7,
+      "figure_id": "P02-F04",
+      "paper_id": "P02",
+      "paper_title": "Sulfide-rich continental roots at cratonic margins formed by carbonated melts",
+      "doi": "10.1038/s41586-024-08316-w",
+      "source_url": "https://www.nature.com/articles/s41586-024-08316-w",
+      "selection_reason": "富硫根加深色轮廓；两类熔体用紫/橙；背景域增加纹理而非继续加色",
+      "original_color_structure": "青灰克拉通、深蓝富硫根、粉红热上涌、洋红/橙箭头",
+      "risk": "风险：青/深蓝灰度层次压缩；箭头颜色较多",
+      "constraints": {
+        "forbid": [
+          "禁止用透明度表示不确定性与物质状态两个含义"
+        ],
+        "redundancy": [
+          "边界、纹理、箭头形态、直接标注"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 4,
+        "grayscale": 3,
+        "small_screen": 3.5,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.214285714285714
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p02_f02",
+      "palette_ids": [
+        "paper_p02_f02_v01"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 8,
+      "figure_id": "P02-F02",
+      "paper_id": "P02",
+      "paper_title": "Sulfide-rich continental roots at cratonic margins formed by carbonated melts",
+      "doi": "10.1038/s41586-024-08316-w",
+      "source_url": "https://www.nature.com/articles/s41586-024-08316-w",
+      "selection_reason": "淡黄改橙并加深边框；保留空心/实心与圆/三角/菱形",
+      "original_color_structure": "深蓝实心/空心符号、淡黄三角、灰模型线、淡蓝高值窗",
+      "risk": "风险：淡黄空心点在白底对比偏低",
+      "constraints": {
+        "forbid": [
+          "禁止只用蓝",
+          "黄区分类别",
+          "禁止省略对数轴标识"
+        ],
+        "redundancy": [
+          "空心",
+          "实心、点形、对数轴、误差棒"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 5,
+        "grayscale": 4,
+        "small_screen": 3.5,
+        "semantic": 5,
+        "hierarchy": 4.5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.428571428571429
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p04_f04",
+      "palette_ids": [
+        "paper_p04_f04_v01"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 9,
+      "figure_id": "P04-F04",
+      "paper_id": "P04",
+      "paper_title": "Southward impact excavated magma ocean at the lunar South Pole–Aitken basin",
+      "doi": "10.1038/s41586-025-09582-y",
+      "source_url": "https://www.nature.com/articles/s41586-025-09582-y",
+      "selection_reason": "保留近单色；模型族用实/虚/点划线；唯一强调色用深蓝或紫",
+      "original_color_structure": "黑线、灰色约束框、黑误差棒、极少紫色中心标记",
+      "risk": "风险：小屏上误差棒端帽和灰色框边界偏细",
+      "constraints": {
+        "forbid": [
+          "禁止为每条模型曲线分配鲜艳颜色"
+        ],
+        "redundancy": [
+          "误差棒、线型、约束窗、直接标签"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 5,
+        "grayscale": 5,
+        "small_screen": 4.5,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 5,
+        "ai_template": 5,
+        "overall": 4.928571428571429
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p05_f01",
+      "palette_ids": [
+        "paper_p05_f01_v01",
+        "inferno",
+        "cividis",
+        "batlow"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 10,
+      "figure_id": "P05-F01",
+      "paper_id": "P05",
+      "paper_title": "Solidification of Earth’s mantle led inevitably to a basal magma ocean",
+      "doi": "10.1038/s41586-025-08701-z",
+      "source_url": "https://www.nature.com/articles/s41586-025-08701-z",
+      "selection_reason": "熔体用cividis；温度用inferno；FeO用batlow；每行固定范围并标单位",
+      "original_color_structure": "原图熔体白蓝绿；温度蓝绿黄红；FeO绿黄红棕",
+      "risk": "风险：红绿色盲和灰度排序失败；三行色带互相竞争",
+      "constraints": {
+        "forbid": [
+          "禁止jet",
+          "rainbow",
+          "禁止每个时间片自动缩放色标"
+        ],
+        "redundancy": [
+          "固定行列、流矢量、等值线、时间箭头"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 2,
+        "grayscale": 1.5,
+        "small_screen": 2,
+        "semantic": 4,
+        "hierarchy": 5,
+        "minimalism": 3,
+        "ai_template": 5,
+        "overall": 3.2142857142857144
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p04_f03",
+      "palette_ids": [
+        "paper_p04_f03_v01",
+        "magma",
+        "cividis"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 11,
+      "figure_id": "P04-F03",
+      "paper_id": "P04",
+      "paper_title": "Southward impact excavated magma ocean at the lunar South Pole–Aitken basin",
+      "doi": "10.1038/s41586-025-09582-y",
+      "source_url": "https://www.nature.com/articles/s41586-025-09582-y",
+      "selection_reason": "厚度统一cividis；Th用magma；零值与掩膜使用不同纹理/底色",
+      "original_color_structure": "多数地图为蓝青黄棕；剖面为灰红黑；零值区白色",
+      "risk": "风险：白色可能表示零值或无数据；多量程易误比较",
+      "constraints": {
+        "forbid": [
+          "禁止无说明白色掩膜",
+          "禁止相同变量跨面板使用不同范围"
+        ],
+        "redundancy": [
+          "阶段标题、盆缘线、掩膜纹理、同构坐标"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 3.5,
+        "grayscale": 2.5,
+        "small_screen": 2.5,
+        "semantic": 4.5,
+        "hierarchy": 4.5,
+        "minimalism": 3,
+        "ai_template": 5,
+        "overall": 3.642857142857143
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p01_f04",
+      "palette_ids": [
+        "paper_p01_f04_v01"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 12,
+      "figure_id": "P01-F04",
+      "paper_id": "P01",
+      "paper_title": "The importance of past rifting in large igneous province development",
+      "doi": "10.1038/s41586-025-09668-7",
+      "source_url": "https://www.nature.com/articles/s41586-025-09668-7",
+      "selection_reason": "现代裂谷改紫蓝；热地幔用橙红；古裂谷黄降低饱和并加黑边",
+      "original_color_structure": "冷蓝岩石圈、红橙热地幔、洋红现代裂谷、黄色古裂谷",
+      "risk": "风险：红/洋红相近，黄色古裂谷过强，局部文字多",
+      "constraints": {
+        "forbid": [
+          "禁止依赖光影替代数值色标",
+          "禁止过度透视夸张"
+        ],
+        "redundancy": [
+          "体块轮廓、纹理、深度位置、直接标签"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 4,
+        "grayscale": 3,
+        "small_screen": 3.5,
+        "semantic": 5,
+        "hierarchy": 5,
+        "minimalism": 4,
+        "ai_template": 5,
+        "overall": 4.214285714285714
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    },
+    {
+      "evidence_id": "figure-p03_f04",
+      "palette_ids": [
+        "paper_p03_f04_v01",
+        "batlow"
+      ],
+      "source": "paper_figure_color_analysis",
+      "source_sheet": "配色深度分析",
+      "source_row": 13,
+      "figure_id": "P03-F04",
+      "paper_id": "P03",
+      "paper_title": "Volcanic crisis reveals coupled magma system at Santorini and Kolumbo",
+      "doi": "10.1038/s41586-025-09525-7",
+      "source_url": "https://www.nature.com/articles/s41586-025-09525-7",
+      "selection_reason": "储库用蓝/橙；点云用单调时间色；降低等值体不透明度并提供剖切面",
+      "original_color_structure": "青绿速度背景、透明等值体、多色震源、红绿蓝储库",
+      "risk": "风险：红绿储库、多色点云、透明体遮挡深部事件",
+      "constraints": {
+        "forbid": [
+          "禁止多种变量共享同一彩虹色带",
+          "禁止隐藏色标量程"
+        ],
+        "redundancy": [
+          "透明度、球形、点大小、深度、箭头、标签"
+        ]
+      },
+      "quality_scores": {
+        "colorblind": 3.5,
+        "grayscale": 2.5,
+        "small_screen": 3,
+        "semantic": 5,
+        "hierarchy": 4.5,
+        "minimalism": 3.5,
+        "ai_template": 5,
+        "overall": 3.857142857142857
+      },
+      "extraction_method": "visual_approximation",
+      "exact_author_color": false
+    }
+  ]
+}

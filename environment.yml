@@ -1,0 +1,21 @@
+name: tectonverse-public
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - gmt=6.7
+  - pygmt=0.19
+  - gshhg-gmt
+  - dcw-gmt
+  - ghostscript
+  - numpy
+  - pandas
+  - xarray
+  - netcdf4
+  - h5py
+  - pip
+  - pip:
+      - streamlit==1.65.0
+      - openai==3.26.0
+      - cmcrameri==1.10
+      - -e .
