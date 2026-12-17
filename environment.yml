@@ -4,10 +4,9 @@ channels:
   - nodefaults
 dependencies:
   - python=3.12
-  - gmt=6.7
+  - gmt=6.5
   - gshhg-gmt
   - dcw-gmt
-  - ghostscript
   - pip
   - pip:
       - streamlit==1.65.0
